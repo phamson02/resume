@@ -1,0 +1,115 @@
+# Text is Typst markup; cite with [@key].
+
+settings:
+  paper: a4
+  margin: {x: 0.4in, y: 0.25in}
+  font: New Computer Modern
+  font-size: 10pt
+  accent-color: rgb("#1f3a5f")
+  heading-style: smallcaps      # smallcaps | uppercase
+  date-format: month            # month ("Jun 2026") | numeric ("6/2026")
+  technologies-style: subtle    # subtle | bold
+  hide-location: Hanoi, Vietnam
+  contact-icons: true
+  fit:
+    pages: 1
+    min-spacing: 0.3
+    max-spacing: 1.6
+    min-font-size: 9pt
+
+name: Sơn Phạm
+
+contact:
+  - - {text: phamtienson02@gmail.com, url: "mailto:phamtienson02@gmail.com", icon: envelope}
+    - {text: linkedin.com/in/phamson02, url: "https://linkedin.com/in/phamson02/", icon: linkedin}
+    - {text: github.com/phamson02, url: "https://github.com/phamson02", icon: github}
+    - {text: Google Scholar, url: "https://scholar.google.com/citations?user=bS_rVaAAAAAJ", icon: google-scholar}
+
+# Section types: entries, bibliography, skills, awards.
+sections:
+  - title: Work Experience
+    type: entries
+    items:
+      - title: Belle.ai
+        url: https://belle.ai
+        location: Hanoi, Vietnam
+        role: AI Engineer
+        date: 6/2026 - Present
+        bullets:
+          - Building computer vision pipelines for skin lesion segmentation for BelleOne, a smartphone dermatology app that assists healthcare professionals in evaluating 1,600+ skin conditions and severity scoring for immune-mediated skin disorders.
+
+      - title: Efficient Computing Research Group
+        url: https://hpcvn.github.io/
+        subtitle: Vietnam National University
+        location: Hanoi, Vietnam
+        role: Research Assistant
+        date: 3/2025 - 4/2026
+        bullets:
+          - Built _PagedMemory_, a vLLM plugin for LLM serving that sustains throughput and model quality under load by switching to lower-precision inference and back without stalling requests, reusing freed weight memory as KV cache via page aliasing with CUDA Virtual Memory Management.
+          - Characterized throughput crossover regimes between W4A8 (INT4 x INT8) and W8A8 (INT8 x INT8) matrix multiplication kernels across shapes and GPU architectures via roofline analysis; formalized the mixed-precision quantization policy search problem in UDP framework [@11471740].
+        technologies: vLLM, CUDA C++, FlashInfer, CUTLASS, PyTorch
+
+      - title: Techvify Software
+        url: https://techvify.com/
+        location: Hanoi, Vietnam
+        role: AI Engineer
+        date: 5/2024 - 3/2025
+        bullets:
+          - Optimized the backend of a real-time LLM audio chat application, reducing response latency from 3-5 seconds to 1-2 seconds by introducing asynchronous processing, queuing, and gRPC communication.
+          - Designed and implemented CV information extraction for the Talena hiring management platform, achieving 0.85 F1 on exact field matching across diverse CV formats with structured output validation to reduce hallucinated outputs.
+        technologies: Instructor, Pydantic, FastAPI, Langchain, Phidata
+
+      - title: BKAI-HUST Foundation Models Lab
+        url: https://huggingface.co/bkai-foundation-models
+        subtitle: Hanoi University of Science and Technology
+        location: Hanoi, Vietnam
+        role: Research Student
+        date: 9/2023 - 5/2024
+        bullets:
+          - Created a dataset of over 500,000 synthetic Vietnamese legal queries using large language models. Demonstrated improvements in retrieval accuracy of existing models by fine-tuning them on this dataset [@pham2024improving].
+          - Fine-tuned and published a bi-encoder for Vietnamese legal text on Hugging Face, achieving an 80% improvement in Acc\@10 compared to previous models.
+        technologies: PyTorch, SentenceTransformers, rank\_bm25
+
+      - title: Sun Life
+        location: Ho Chi Minh City, Vietnam
+        role: Sun Bright Trainee - Application Services
+        date: 6/2022 - 9/2022
+        bullets:
+          - Selected as one of seven Sun Bright trainees from approximately 200 candidates (3.5% acceptance rate) for a competitive three-year accelerated career program with internships across Ho Chi Minh City, the Philippines, and Canada.
+          - Built a DynamoDB-to-PostgreSQL migration tool using AWS Step Functions, Lambda, and DynamoDB Streams, reliably migrating 20+ collections, including one with 100K+ records, with retry and error-handling mechanisms.
+        technologies: AWS CloudFormation, AppSync, Lambda, AWS S3, PostgreSQL, GraphQL, Python
+
+  - title: Education
+    type: entries
+    items:
+      - title: Hanoi University of Science and Technology
+        location: Hanoi, Vietnam
+        role: Bachelor in Data Science and Artificial Intelligence
+        role-style: normal
+        date: 2020 - 2024
+        bullets:
+          - 'CPA (GPA): 3.88/4 - Excellent degree (Top 5 in class)'
+
+  - title: Publications
+    type: bibliography
+    file: references.bib
+    style: ieee
+    highlight: ["T.-S. Pham (co-first)", "P. T. Son"]
+
+  - title: Skills
+    type: skills
+    items:
+      - {label: Programming Languages, value: "Python, C/C++, CUDA C++, Rust"}
+      - {label: ML/Systems, value: "vLLM, PyTorch, FlashInfer, CUTLASS, SentenceTransformers"}
+      - {label: Backend/Data, value: "FastAPI, gRPC, PostgreSQL, MongoDB, AWS"}
+      - {label: Other, value: "React, Flutter, Git"}
+      - {label: Languages, value: "English: IELTS - Overall: 7.5 (L: 8.5, R: 8.5, W: 6.5, S: 7.0)"}
+
+  - title: Honors & Awards
+    type: awards
+    items:
+      - {title: Runner-up team, detail: "IAI's GPU Programming Hackathon 2025", date: 7/2025}
+      - {title: 'Second Prize - Samsung''s "AI-Powered Mobile Apps" track', detail: SOICT Hackathon 2023, date: 10/2023}
+      - {title: Runner-up team, detail: Swin Hackathon 2023, date: 9/2023}
+      - {title: Winner team of Cloud Track, detail: JunctionX Hanoi 2023 Hackathon, date: 4/2023}
+      - {title: 'Winner team of "Sustainability" challenge', detail: HackYouth 2023 Hackathon, date: 3/2023}
